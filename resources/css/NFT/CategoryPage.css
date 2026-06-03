@@ -1,0 +1,111 @@
+.profiles_avatar {
+    width: 120px;
+    height: 120px;
+    background-size: cover;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 25px;
+
+}
+
+
+.NFTPage {
+    border: 1px solid #1c2533;
+    border-radius: 20px;
+    width: 332px;
+    margin-right: 30px;
+    float: left;
+
+    backdrop-filter: blur(20px);
+    background: rgba(17, 25, 39, 0.1);
+    transform: translateY(-100px);
+}
+
+
+
+
+/* ==== АВАТАРКА В ПРОФИЛЕ — теперь безопасно ==== */
+.profiles_avatar {
+    width: clamp(90px, 28vw, 120px);
+    /* от 90px до 120px */
+    height: clamp(90px, 28vw, 120px);
+    border-radius: 50%;
+    object-fit: cover;
+    background-size: cover;
+    background-position: center;
+    margin: 0 auto 20px;
+    display: block;
+    flex-shrink: 0;
+    border: 3px solid #ffd43820;
+    /* лёгкий акцент */
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* ==== КАРТОЧКА NFT НА СТРАНИЦЕ ПРОФИЛЯ — УБИРАЕМ float И ФИКСИРОВАННУЮ ШИРИНУ ==== */
+
+
+/* Если у тебя много карточек .NFTPage — делаем их в колонку или грид */
+@media (min-width: 768px) {
+    .NFTPage {
+        width: 332px;
+        margin-right: 30px;
+        margin-bottom: 30px;
+        float: left;
+    }
+
+    /* Если последняя в ряду — убираем отступ справа */
+    .NFTPage:nth-child(3n) {
+        margin-right: 0;
+    }
+}
+
+@media (max-width: 767px) {
+    .NFT__filter, .NFT__filter>div {
+            flex-direction: column;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-content: center;
+        }
+
+        .NFTPage {
+            width: 100% !important;
+            max-width: 380px;
+            /* на десктопе не шире, чем нужно */
+            margin: 20px auto;
+            /* центрируем и убираем margin-right */
+            float: none !important;
+            /* УБИВАЕМ float — главный враг мобильных */
+            clear: both;
+
+            border: 1px solid #1c2533;
+            border-radius: 20px;
+            padding: 16px;
+            box-sizing: border-box;
+
+            backdrop-filter: blur(20px);
+            background: rgba(17, 25, 39, 0.1);
+
+            /* Анимация появления — оставляем, но делаем мягче на мобильных */
+            transform: translateY(0);
+            opacity: 1;
+            animation: nftCardAppear 0.6s ease-out forwards;
+        }
+
+        /* Плавное появление карточек (вместо translateY(-100px)) */
+        @keyframes nftCardAppear {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .NFTPage {
+            max-width: 340px;
+            padding: 14px;
+        }
+    }
